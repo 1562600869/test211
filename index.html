@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>协同文档评审系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>协同文档评审系统</h1>
+            <div class="user-info">
+                <span>当前用户: </span>
+                <select id="currentUser">
+                    <option value="user1">张三</option>
+                    <option value="user2">李四</option>
+                    <option value="user3">王五</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3>文档列表</h3>
+                    <button id="createDocBtn" class="btn btn-primary">新建文档</button>
+                    <div id="docList" class="doc-list"></div>
+                </div>
+                <div class="sidebar-section">
+                    <h3>@我提到的</h3>
+                    <div id="mentionsList" class="mentions-list"></div>
+                </div>
+            </aside>
+
+            <main class="content">
+                <div class="doc-header">
+                    <input type="text" id="docTitle" class="doc-title" placeholder="文档标题">
+                    <div class="doc-actions">
+                        <button id="saveBtn" class="btn btn-primary">保存</button>
+                        <button id="historyBtn" class="btn btn-secondary">版本历史</button>
+                    </div>
+                </div>
+
+                <div class="editor-container">
+                    <div id="editor" class="editor" contenteditable="true"></div>
+                    <div id="commentsOverlay" class="comments-overlay"></div>
+                </div>
+
+                <div id="commentPanel" class="comment-panel hidden">
+                    <div class="comment-panel-header">
+                        <h4>评论</h4>
+                        <button id="closeCommentPanel" class="close-btn">&times;</button>
+                    </div>
+                    <div class="selected-text-display">
+                        <span id="selectedText"></span>
+                    </div>
+                    <div id="commentThreads" class="comment-threads"></div>
+                    <div class="add-comment">
+                        <textarea id="commentInput" placeholder="添加评论..."></textarea>
+                        <div class="comment-actions">
+                            <button id="addCommentBtn" class="btn btn-primary">提交</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="historyModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>版本历史</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="historyList" class="history-list"></div>
+        </div>
+    </div>
+
+    <div id="createDocModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>新建文档</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="newDocTitle" placeholder="输入文档标题">
+                <button id="confirmCreateDoc" class="btn btn-primary">创建</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
